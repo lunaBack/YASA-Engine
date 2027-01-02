@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: Demo Connexion API
+  version: 1.0.0
+components:
+  parameters:
+    SearchQuery:
+      name: q
+      in: query
+      schema:
+        type: string
+  requestBodies:
+    UserPayload:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+paths:
+  /users/{user_id}:
+    get:
+      operationId: api.users.get_user
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /users/search:
+    get:
+      operationId: api.users.search_users
+      parameters:
+        - $ref: '#/components/parameters/SearchQuery'
+        - name: X-Custom-Cmd
+          in: header
+          schema:
+            type: string
+        - name: theme_file
+          in: cookie
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /users:
+    post:
+      operationId: api.users.create_user
+      requestBody:
+        $ref: '#/components/requestBodies/UserPayload'
+      responses:
+        '200':
+          description: OK
+  /users/custom-body:
+    post:
+      operationId: api.users.create_custom
+      requestBody:
+        required: true
+        x-body-name: custom_payload
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: OK

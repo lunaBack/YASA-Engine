@@ -1,0 +1,28 @@
+openapi: 3.0.0
+info:
+  title: Sanitized Params API
+  version: 1.0.0
+paths:
+  /san:
+    get:
+      operationId: app.sanitized_handler
+      parameters:
+        - name: job-name
+          in: query
+          schema:
+            type: string
+        - name: user.id
+          in: query
+          schema:
+            type: string
+        - name: 123name
+          in: query
+          schema:
+            type: string
+        - name: filter[cmd]
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK

@@ -1,0 +1,16 @@
+openapi: 3.0.0
+info:
+  title: Factory API
+  version: 1.0.0
+paths:
+  /eval:
+    get:
+      operationId: app.factory_eval
+      parameters:
+        - name: expr
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK

@@ -1,0 +1,16 @@
+openapi: 3.0.0
+info:
+  title: Relative Resolver API
+  version: 1.0.0
+paths:
+  /jobs:
+    get:
+      operationId: run_job
+      parameters:
+        - name: job_cmd
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK

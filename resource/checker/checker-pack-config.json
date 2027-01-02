@@ -142,6 +142,15 @@
     "description": "Python Skill Script 污点追踪规则包"
   },
   {
+    "checkerPackId": "taint-flow-python-connexion",
+    "checkerIds": [
+      "taint_flow_python_connexion_input",
+      "callgraph",
+      "sanitizer"
+    ],
+    "description": "Python Connexion OpenAPI framework taint analysis pack"
+  },
+  {
     "checkerPackId": "antql-dataflow-inner",
     "checkerIds": [
       "antql_getbaseclass",

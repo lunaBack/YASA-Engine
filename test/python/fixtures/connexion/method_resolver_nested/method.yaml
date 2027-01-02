@@ -1,0 +1,26 @@
+openapi: 3.0.0
+info:
+  title: Nested MethodResolver API
+  version: 1.0.0
+paths:
+  /admin/book-items:
+    get:
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /explicit:
+    get:
+      operationId: handlers.explicit_mod.custom_fn
+      parameters:
+        - name: cmd
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK

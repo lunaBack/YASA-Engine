@@ -1,0 +1,263 @@
+openapi: 3.0.0
+info:
+  title: May-Reachability Proxy Matrix
+  version: 1.0.0
+paths:
+  /if-te:
+    get:
+      operationId: app.if_then_else_proxy
+      responses:
+        '200':
+          description: OK
+  /if-et:
+    get:
+      operationId: app.if_else_then_proxy
+      responses:
+        '200':
+          description: OK
+  /if-ne:
+    get:
+      operationId: app.if_no_else_proxy
+      responses:
+        '200':
+          description: OK
+  /both-safe:
+    get:
+      operationId: app.both_safe
+      responses:
+        '200':
+          description: OK
+  /try-ex:
+    get:
+      operationId: app.try_alias_except
+      responses:
+        '200':
+          description: OK
+  /try-fin:
+    get:
+      operationId: app.try_finally_alias
+      responses:
+        '200':
+          description: OK
+  /try-fin-safe:
+    get:
+      operationId: app.try_finally_safe_overwrite
+      responses:
+        '200':
+          description: OK
+  /nested-try-if:
+    get:
+      operationId: app.nested_try_if_except
+      responses:
+        '200':
+          description: OK
+  /try-fin-branch:
+    get:
+      operationId: app.try_finally_branch_alias
+      responses:
+        '200':
+          description: OK
+  /exc-proxy:
+    get:
+      operationId: app.exceptional_proxy
+      responses:
+        '200':
+          description: OK
+  /cond-ret-proxy:
+    get:
+      operationId: app.conditional_return_proxy
+      responses:
+        '200':
+          description: OK
+  /handler-ret-proxy:
+    get:
+      operationId: app.handler_return_proxy
+      responses:
+        '200':
+          description: OK
+  /nested-h-reraise:
+    get:
+      operationId: app.nested_handler_reraise_proxy
+      responses:
+        '200':
+          description: OK
+  /bare-ret-no-leak:
+    get:
+      operationId: app.bare_return_no_except_leak
+      responses:
+        '200':
+          description: OK
+  /ret-none-no-leak:
+    get:
+      operationId: app.return_none_no_except_leak
+      responses:
+        '200':
+          description: OK
+  /ret-call-leak:
+    get:
+      operationId: app.return_call_leaks_to_outer_except
+      responses:
+        '200':
+          description: OK
+  /nested-reraise-safe-fin:
+    get:
+      operationId: app.nested_reraise_safe_finally
+      responses:
+        '200':
+          description: OK
+  /if-throw-cond:
+    get:
+      operationId: app.if_throw_cond
+      responses:
+        '200':
+          description: OK
+  /if-throw-cond-compound:
+    get:
+      operationId: app.if_throw_cond_compound
+      responses:
+        '200':
+          description: OK
+  /if-det-cond:
+    get:
+      operationId: app.if_det_cond_no_throw
+      responses:
+        '200':
+          description: OK
+  /inner-fin-raise:
+    get:
+      operationId: app.inner_fin_raise
+      responses:
+        '200':
+          description: OK
+  /inner-fin-call-raise:
+    get:
+      operationId: app.inner_fin_call_raise
+      responses:
+        '200':
+          description: OK
+  /inner-fin-ret:
+    get:
+      operationId: app.inner_fin_return
+      responses:
+        '200':
+          description: OK
+  /if-div-zero:
+    get:
+      operationId: app.if_div_zero_cond
+      responses:
+        '200':
+          description: OK
+  /if-mod-zero:
+    get:
+      operationId: app.if_mod_zero_cond
+      responses:
+        '200':
+          description: OK
+  /if-bool-ok:
+    get:
+      operationId: app.if_bool_cond_no_throw
+      responses:
+        '200':
+          description: OK
+  /ca-clear-raise:
+    get:
+      operationId: app.catchall_clears_fin_raise
+      responses:
+        '200':
+          description: OK
+  /ca-set-raise:
+    get:
+      operationId: app.catchall_sets_fin_raise
+      responses:
+        '200':
+          description: OK
+  /ca-clear-ret:
+    get:
+      operationId: app.catchall_clears_fin_return
+      responses:
+        '200':
+          description: OK
+  /typed-mismatch-no-as:
+    get:
+      operationId: app.typed_mismatch_no_as
+      responses:
+        '200':
+          description: OK
+  /typed-mismatch-with-as:
+    get:
+      operationId: app.typed_mismatch_with_as
+      responses:
+        '200':
+          description: OK
+  /typed-match-clear:
+    get:
+      operationId: app.typed_match_clears_alias
+      responses:
+        '200':
+          description: OK
+  /if-is-none:
+    get:
+      operationId: app.if_is_none_decoy
+      responses:
+        '200':
+          description: OK
+  /if-is-not-none:
+    get:
+      operationId: app.if_is_not_none_decoy
+      responses:
+        '200':
+          description: OK
+  /if-call-is-none:
+    get:
+      operationId: app.if_call_is_none_throw
+      responses:
+        '200':
+          description: OK
+  /mixed-if-raise:
+    get:
+      operationId: app.mixed_nested_if_raise
+      responses:
+        '200':
+          description: OK
+  /mixed-if-call:
+    get:
+      operationId: app.mixed_nested_if_call
+      responses:
+        '200':
+          description: OK
+  /mixed-try-raise:
+    get:
+      operationId: app.mixed_nested_try_raise
+      responses:
+        '200':
+          description: OK
+  /det-if-matched:
+    get:
+      operationId: app.det_if_matched_raise
+      responses:
+        '200':
+          description: OK
+  /det-if-else-matched:
+    get:
+      operationId: app.det_if_else_matched_raise
+      responses:
+        '200':
+          description: OK
+  /nested-raise-call-arg:
+    get:
+      operationId: app.nested_raise_call_arg
+      responses:
+        '200':
+          description: OK
+  /raise-div-zero-arg:
+    get:
+      operationId: app.raise_div_zero_arg
+      responses:
+        '200':
+          description: OK
+  /raise-local-arg-clear:
+    get:
+      operationId: app.raise_local_arg_cleared
+      responses:
+        '200':
+          description: OK

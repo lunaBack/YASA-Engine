@@ -1,0 +1,11 @@
+openapi: 3.0.0
+info:
+  title: FlaskApp v3 Request API
+  version: 1.0.0
+paths:
+  /v3-query:
+    get:
+      operationId: app.flask_v3_query
+      responses:
+        '200':
+          description: OK

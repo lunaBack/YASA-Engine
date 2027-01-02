@@ -1,0 +1,16 @@
+openapi: 3.0.0
+info:
+  title: Unused Factory API
+  version: 1.0.0
+paths:
+  /unused:
+    get:
+      operationId: app.unused_eval
+      parameters:
+        - name: expr
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK

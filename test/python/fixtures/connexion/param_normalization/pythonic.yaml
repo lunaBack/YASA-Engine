@@ -1,0 +1,20 @@
+openapi: 3.0.0
+info:
+  title: Pythonic Params API
+  version: 1.0.0
+paths:
+  /py:
+    get:
+      operationId: app.pythonic_handler
+      parameters:
+        - name: id
+          in: query
+          schema:
+            type: string
+        - name: class
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK

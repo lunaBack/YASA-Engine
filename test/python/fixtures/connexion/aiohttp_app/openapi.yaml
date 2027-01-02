@@ -1,0 +1,22 @@
+openapi: 3.0.0
+info:
+  title: AioHttpApp API
+  version: 1.0.0
+paths:
+  /aio:
+    get:
+      operationId: app.aiohttp_handler
+      parameters:
+        - name: cmd
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /aio-neg:
+    get:
+      operationId: app.aiohttp_query_params_neg
+      responses:
+        '200':
+          description: OK

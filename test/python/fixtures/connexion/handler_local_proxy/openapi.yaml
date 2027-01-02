@@ -1,0 +1,29 @@
+openapi: 3.0.0
+info:
+  title: Handler Local Proxy API
+  version: 1.0.0
+paths:
+  /local-reimport:
+    get:
+      operationId: app.local_reimport_handler
+      responses:
+        '200':
+          description: OK
+  /alias-then-shadow:
+    get:
+      operationId: app.alias_then_shadow
+      responses:
+        '200':
+          description: OK
+  /shadow-then-reimport:
+    get:
+      operationId: app.shadow_then_reimport
+      responses:
+        '200':
+          description: OK
+  /branch-alias-merge:
+    get:
+      operationId: app.branch_alias_merge
+      responses:
+        '200':
+          description: OK

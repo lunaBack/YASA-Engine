@@ -1,0 +1,16 @@
+openapi: 3.0.0
+info:
+  title: MethodView Books API
+  version: 1.0.0
+paths:
+  /books/{book_id}:
+    get:
+      parameters:
+        - name: book_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK

@@ -1,0 +1,26 @@
+openapi: 3.0.0
+info:
+  title: Resty Items API
+  version: 1.0.0
+paths:
+  /admin/items:
+    get:
+      parameters:
+        - name: query
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /admin/items/{item_id}:
+    get:
+      parameters:
+        - name: item_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK

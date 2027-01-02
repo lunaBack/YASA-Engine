@@ -1,0 +1,17 @@
+openapi: 3.0.0
+info:
+  title: Async Connexion API
+  version: 1.0.0
+paths:
+  /async/run:
+    post:
+      operationId: api.async_handlers.run_task
+      responses:
+        '200':
+          description: OK
+  /async/raw:
+    post:
+      operationId: api.async_handlers.read_raw_body
+      responses:
+        '200':
+          description: OK
