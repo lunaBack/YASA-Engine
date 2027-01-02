@@ -179,6 +179,11 @@
     "description": "python AgentUniverse框架 source标记"
   },
   {
+    "checkerId": "taint_flow_python_redos",
+    "checkerPath": "checker/taint/python/python-redos-checker.ts",
+    "description": "Python context-aware ReDoS (dynamic regex injection and catastrophic backtracking) checker (CWE-1333)"
+  },
+  {
     "checkerId": "taint_flow_php_input",
     "checkerPath": "checker/taint/php/php-default-taint-checker.ts",
     "description": "PHP污点分析checker，会使用CallGraph边界制作entrypoint",
