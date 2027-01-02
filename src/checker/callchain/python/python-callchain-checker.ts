@@ -8,6 +8,7 @@ const {
   findPythonFcEntryPointAndSource,
   buildFclosIndex,
   lookupFclos,
+  selectMatchingFclosForEntryPoint,
 } = require('../../../engine/analyzer/python/common/entrypoint-collector/python-entrypoint')
 const Constant = require('../../../util/constant')
 const EntryPoint = require('../../../engine/analyzer/common/entrypoint/entrypoint')
@@ -97,6 +98,9 @@ class PythonCallchainChecker extends CallchainChecker {
           entryPoint.filePath = entrypoint.filePath
           entryPoint.functionName = entrypoint.functionName
           entryPoint.attribute = entrypoint.attribute
+          entryPoint.funcLocStart = entrypoint.funcLocStart
+          entryPoint.funcLocEnd = entrypoint.funcLocEnd
+          entryPoint.skipDecorators = entrypoint.skipDecorators
           funCallEntryPoints.push(entryPoint)
         } else {
           const entryPoint = new EntryPoint(Constant.ENGIN_START_FILE_BEGIN)
@@ -123,12 +127,18 @@ class PythonCallchainChecker extends CallchainChecker {
 
       // 去重
       valFuncs = _.uniqBy(valFuncs, (value: any) => value.ast?.fdef)
+      valFuncs = selectMatchingFclosForEntryPoint(valFuncs, funCallEntryPoint)
+      if (_.isEmpty(valFuncs)) {
+        unmatchedEntryPointCount++
+        continue
+      }
 
       for (const valFunc of valFuncs) {
         const entryPoint = new EntryPoint(Constant.ENGIN_START_FUNCALL)
         entryPoint.filePath = funCallEntryPoint.filePath
         entryPoint.functionName = funCallEntryPoint.functionName
         entryPoint.attribute = funCallEntryPoint.attribute
+        entryPoint.skipDecorators = funCallEntryPoint.skipDecorators
         entryPoint.entryPointSymVal = valFunc
         this.entryPoints.push(entryPoint)
       }
